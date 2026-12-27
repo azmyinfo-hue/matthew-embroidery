@@ -1502,6 +1502,28 @@
         transform: none !important;
       }
     }
+
+    /* Trending Store Products on Home Page */
+    .trending-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 640px) {
+      .trending-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .trending-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    }
+    .price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+    .price-tag { font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; font-size: 1.18rem; font-weight: 800; color: var(--accent-gold); }
+    html[data-theme="light"] .price-tag { color: var(--accent-primary); }
+    .price-sub { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+    .variant-chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .variant-chip {
+      font-size: 0.74rem; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+      background-color: var(--bg-elevated); border: 1px solid var(--border-seam); color: var(--text-secondary);
+    }
   </style>
 </head>
 <body>
@@ -1528,11 +1550,12 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#trending" data-i18n="navTrending">المنتجات الرائجة</a>
+        <a href="./store.html" data-i18n="navStore">المتجر</a>
         <a href="#services" data-i18n="navServices">الخدمات</a>
         <a href="#capabilities" data-i18n="navCapabilities">القدرات الفنية</a>
         <a href="#workflow" data-i18n="navWorkflow">آلية العمل</a>
         <a href="#quote" data-i18n="navQuote">طلب تسعير</a>
-        <a href="#faq" data-i18n="navFaq">الأسئلة الشائعة</a>
       </nav>
 
       <div class="header-actions">
@@ -1563,6 +1586,8 @@
     <div id="mobile-drawer" class="mobile-drawer">
       <nav aria-label="Mobile Navigation">
         <ul class="mobile-nav-list">
+          <li><a href="#trending" class="drawer-link" data-i18n="navTrending">المنتجات الرائجة</a></li>
+          <li><a href="./store.html" class="drawer-link" data-i18n="navStore">المتجر</a></li>
           <li><a href="#services" class="drawer-link" data-i18n="navServices">الخدمات</a></li>
           <li><a href="#capabilities" class="drawer-link" data-i18n="navCapabilities">القدرات الفنية</a></li>
           <li><a href="#workflow" class="drawer-link" data-i18n="navWorkflow">آلية العمل</a></li>
@@ -1593,8 +1618,8 @@
           </p>
 
           <div class="hero-cta-group">
-            <a href="#quote" class="btn btn-gold btn-lg" data-i18n="heroPrimaryCta">اطلب تسعير وعينة مسبقة</a>
-            <a href="#services" class="btn btn-secondary btn-lg" data-i18n="heroSecondaryCta">استكشف خطوط الإنتاج</a>
+            <a href="./store.html" class="btn btn-gold btn-lg" data-i18n="heroStoreCta">تصفح المتجر واطلب الآن</a>
+            <a href="#quote" class="btn btn-secondary btn-lg" data-i18n="heroPrimaryCta">اطلب تسعير وعينة مسبقة</a>
           </div>
 
           <div class="trust-strip" aria-label="Factory Trust Metrics">
@@ -1628,6 +1653,25 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2B. TRENDING PRODUCTS SECTION (CONNECTED TO STORE & ADMIN)
+         ====================================================================== -->
+    <section id="trending" class="section">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <span class="section-eyebrow" data-i18n="trendingEyebrow">الأكثر طلباً في المتجر</span>
+          <h2 class="section-title" data-i18n="trendingTitle">المنتجات الرائجة</h2>
+          <p class="section-desc" data-i18n="trendingDesc">مفارش سفرة وكفرات معالق، رانرات سرير وسفرة، وكينار عبايات مطرز بمقاسات وألوان متعددة جاهزة للطلب الفوري.</p>
+        </div>
+
+        <div id="trending-products-grid" class="trending-grid"></div>
+
+        <div style="text-align:center; margin-top:30px;">
+          <a href="./store.html" class="btn btn-gold btn-lg" data-i18n="viewAllStoreBtn">دخول المتجر الكامل وتخصيص المقاسات</a>
         </div>
       </div>
     </section>
@@ -2095,6 +2139,12 @@
             <li>
               <a href="https://facebook.com/Matthewembroidery" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footerFbLink">صفحة فيسبوك الرسمية</a>
             </li>
+            <li>
+              <a href="./store.html" class="footer-link" style="font-weight:700;" data-i18n="footerStoreLink">متجر المنتجات المطرزة</a>
+            </li>
+            <li>
+              <a href="./admin.html" class="footer-link" data-i18n="footerAdminLink">لوحة تحكم الأدمن</a>
+            </li>
           </ul>
         </div>
       </div>
@@ -2113,6 +2163,7 @@
     </svg>
   </a>
 
+  <script src="./js/catalog.js"></script>
   <!-- ========================================================================
        APPLICATION SCRIPT
        ======================================================================== -->
@@ -2130,6 +2181,8 @@
           brandName: 'مصنع ماثيو للتطريز',
           brandFull: 'مصنع ماثيو للتطريز بالكمبيوتر',
           navServices: 'الخدمات',
+          navTrending: 'المنتجات الرائجة',
+          navStore: 'المتجر',
           navCapabilities: 'القدرات الفنية',
           navWorkflow: 'آلية العمل',
           navQuote: 'طلب تسعير',
@@ -2138,8 +2191,15 @@
           heroBadge: 'خبرة صناعية منذ مايو 2010 • المرج الجديدة، القاهرة',
           heroTitle: 'مصنع تطريز يجمع بين دقة الكمبيوتر وفخامة الخيط',
           heroSubtitle: 'في مصنع ماثيو للتطريز بالكمبيوتر (Matthew Embroidery) نحوّل شعارات البراندات وتصميمات المصانع إلى غرز متقنة تدوم مع الزمن. شريككم المعتمد في تطريز أتواب القماش، الجينز، اليونيفورم، البادجات، والسواريه بمعايير جودة ثابتة والتزام صارم بمواعيد التسليم.',
+          heroStoreCta: 'تصفح المتجر واطلب الآن',
           heroPrimaryCta: 'اطلب تسعير وعينة مسبقة',
           heroSecondaryCta: 'استكشف خطوط الإنتاج',
+          trendingEyebrow: 'الأكثر طلباً في المتجر',
+          trendingTitle: 'المنتجات الرائجة',
+          trendingDesc: 'مفارش سفرة وكفرات معالق، رانرات سرير وسفرة، وكينار عبايات مطرز بمقاسات وألوان متعددة جاهزة للطلب الفوري.',
+          viewAllStoreBtn: 'دخول المتجر الكامل وتخصيص المقاسات',
+          footerStoreLink: 'متجر المنتجات المطرزة',
+          footerAdminLink: 'لوحة تحكم الأدمن',
           stat1Val: '+16 عاماً',
           stat1Lbl: 'خبرة صناعية منذ مايو 2010',
           stat2Val: '5.0 ★',
@@ -2258,6 +2318,8 @@
           brandName: 'Matthew Embroidery',
           brandFull: 'Matthew Computerized Embroidery',
           navServices: 'Services',
+          navTrending: 'Trending',
+          navStore: 'Store',
           navCapabilities: 'Tech Specs',
           navWorkflow: 'Workflow',
           navQuote: 'Get Quote',
@@ -2266,8 +2328,15 @@
           heroBadge: 'Industrial Excellence Since May 2010 • El Marg El Gedida, Cairo',
           heroTitle: 'Computerized Embroidery Factory Blending Engineering Precision with Thread Craft',
           heroSubtitle: 'At Matthew Embroidery, we transform brand logos and factory patterns into durable, high-precision stitch work. Your trusted partner in Cairo for roll-to-roll fabric, denim, corporate uniforms, woven-edge badges, and evening wear—delivered with consistent quality and strict deadlines.',
+          heroStoreCta: 'Shop Store Now',
           heroPrimaryCta: 'Request Quote & Pre-Sample',
           heroSecondaryCta: 'Explore Production Lines',
+          trendingEyebrow: 'Store Highlights',
+          trendingTitle: 'Trending Products',
+          trendingDesc: 'Embroidered dining tablecloths & cutlery pouches, bed & table runners, and abaya kinar trims—customizable by size and thread colorway.',
+          viewAllStoreBtn: 'Open Full Store & Customize Variants',
+          footerStoreLink: 'Embroidered Products Store',
+          footerAdminLink: 'Admin Dashboard',
           stat1Val: '16+ Years',
           stat1Lbl: 'Operating Since May 2010',
           stat2Val: '5.0 ★',
@@ -2376,6 +2445,8 @@
           footerContactTitle: 'Direct Contact',
           footerWaLink: 'Chat Directly on WhatsApp',
           footerFbLink: 'Official Facebook Page',
+          footerStoreLink: 'Embroidered Products Store',
+          footerAdminLink: 'Admin Dashboard',
           footerCopyright: '© 2026 Matthew Embroidery (مصنع ماثيو للتطريز بالكمبيوتر) — All Rights Reserved.',
           footerEstablished: 'Established May 2010 • El Marg El Gedida, Cairo'
         }
@@ -2524,6 +2595,7 @@
         updateServiceWaLinks(lang);
         updateQuoteBuilder();
         updateMacroBtnLabel();
+        renderTrendingProducts();
         applyTheme(state.theme);
 
         var floatingWa = document.getElementById('floating-wa');
@@ -2720,6 +2792,53 @@
         revealItems.forEach(function (el) { observer.observe(el); });
       } else {
         revealItems.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      var cachedProducts = [];
+      function renderTrendingProducts() {
+        var grid = document.getElementById('trending-products-grid');
+        if (!grid || !window.MatthewCatalog) return;
+        var C = window.MatthewCatalog;
+        var isEn = state.lang === 'en';
+        var trending = cachedProducts.filter(function (p) { return p.trending; });
+        if (!trending.length) trending = cachedProducts.slice(0, 4);
+
+        grid.innerHTML = '';
+        trending.forEach(function (p) {
+          var card = document.createElement('article');
+          card.className = 'atelier-card';
+          var swatches = (p.colors || []).map(function (c) {
+            return '<span class="swatch-dot" style="background:' + c.hex + ';"></span>';
+          }).join('');
+
+          var chips = [];
+          if (p.sizes && p.sizes.length) chips.push(p.sizes.length + (isEn ? ' Sizes' : ' مقاسات'));
+          if (p.widths && p.widths.length) chips.push(p.widths.length + (isEn ? ' Widths' : ' مقاسات عرض'));
+          if (p.lengths && p.lengths.length) chips.push(p.lengths.length + (isEn ? ' Lengths' : ' أطوال'));
+          if (p.colors && p.colors.length) chips.push(p.colors.length + (isEn ? ' Colors' : ' ألوان'));
+
+          var badge = isEn ? (p.badgeEn || p.badgeAr || '') : (p.badgeAr || '');
+          card.innerHTML =
+            '<div class="service-photo-frame">' +
+              '<img src="' + (p.image || './assets/prod-tablecloth-cutlery.jpg') + '" alt="' + (isEn ? p.nameEn : p.nameAr) + '" class="service-photo" loading="lazy" />' +
+              '<div class="service-photo-scrim" aria-hidden="true"></div>' +
+              (badge ? '<span class="service-tag-pill">' + badge + '</span>' : '') +
+            '</div>' +
+            '<div class="thread-swatches">' + swatches + '</div>' +
+            '<h3 class="service-title" style="font-size:1.06rem;">' + (isEn ? p.nameEn : p.nameAr) + '</h3>' +
+            '<p class="service-desc" style="font-size:0.88rem; margin-bottom:12px;">' + (isEn ? p.descEn : p.descAr) + '</p>' +
+            '<div class="variant-chip-list">' + chips.map(function (ch) { return '<span class="variant-chip">' + ch + '</span>'; }).join('') + '</div>' +
+            '<div class="price-row"><span class="price-sub">' + (isEn ? 'From' : 'يبدأ من') + '</span><span class="price-tag">' + C.formatPrice(p.basePrice, state.lang) + '</span></div>' +
+            '<a href="./store.html?product=' + encodeURIComponent(p.id) + '" class="btn btn-gold" style="width:100%;">' + (isEn ? 'Customize & Order' : 'اختر المقاس واللون') + '</a>';
+          grid.appendChild(card);
+        });
+      }
+
+      if (window.MatthewCatalog) {
+        window.MatthewCatalog.loadCatalog().then(function (prods) {
+          cachedProducts = prods;
+          renderTrendingProducts();
+        });
       }
 
       applyLanguage(state.lang);

@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة إدارة المتجر | مصنع ماثيو للتطريز بالكمبيوتر</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0A110F" id="meta-theme-color" />
+  <link rel="icon" href="./assets/logo-mark.jpg" type="image/jpeg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/shared.css" />
+
+  <style>
+    .admin-layout { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 1024px) { .admin-layout { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: start; } }
+    .form-2col { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 640px) { .form-2col { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .variant-builder-box {
+      background-color: var(--bg-recessed); border: 1px solid var(--border-seam);
+      border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .variant-row {
+      display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center;
+      background-color: var(--bg-surface); padding: 10px; border-radius: 12px; border: 1px solid var(--border-seam);
+    }
+    .variant-row-inputs { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 640px) { .variant-row-inputs { grid-template-columns: 1.4fr 1.2fr 0.7fr; } }
+    .variant-row-inputs.is-color { grid-template-columns: 1.2fr 1.1fr 48px 0.7fr; }
+    .admin-prod-card {
+      display: flex; flex-direction: column; gap: 12px; padding: 14px;
+      border-radius: 18px; background-color: var(--bg-elevated); border: 1px solid var(--border-seam);
+    }
+    @media (min-width: 540px) { .admin-prod-card { flex-direction: row; align-items: center; } }
+    .admin-thumb { width: 84px; height: 84px; border-radius: 14px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border-seam); }
+    .sync-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 16px 20px; border-radius: 20px; margin-bottom: 24px;
+      background-color: var(--bg-surface); border: 1px solid var(--border-strong); box-shadow: var(--shadow-card);
+    }
+    .toast-msg {
+      position: fixed; bottom: 88px; inset-inline-end: 20px; z-index: 95;
+      padding: 12px 18px; border-radius: 14px; background: var(--accent-primary); color: #fff;
+      font-weight: 700; box-shadow: 0 10px 28px rgba(0,0,0,0.4); display: none;
+    }
+    .toast-msg.is-visible { display: block; }
+  </style>
+
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('matthew_theme');
+        var savedLang = localStorage.getItem('matthew_lang');
+        document.documentElement.setAttribute('data-theme', savedTheme === 'light' ? 'light' : 'dark');
+        var lang = savedLang === 'en' ? 'en' : 'ar';
+        document.documentElement.setAttribute('lang', lang);
+        document.documentElement.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="embroidery-bg-layer" aria-hidden="true">
+    <div class="embroidery-motif-pattern"></div>
+    <div class="warm-lamps-layer"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-lockup">
+        <span class="brand-mark-box">
+          <img src="./assets/logo-mark.jpg" alt="Matthew Embroidery Logo" class="brand-logo-img" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-title" data-i18n="brandName">إدارة متجر ماثيو</span>
+          <span class="brand-subtitle">ADMIN DASHBOARD</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="./index.html" data-i18n="navHome">الرئيسية</a>
+        <a href="./store.html" data-i18n="navStore">معاينة المتجر</a>
+        <a href="./admin.html" class="is-active" data-i18n="navAdmin">لوحة الإدارة</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="lang-toggle" class="lang-btn">EN</button>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Theme">
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a href="./store.html" class="btn btn-gold btn-sm header-desktop-cta" data-i18n="navStore">معاينة المتجر</a>
+        <button type="button" id="menu-toggle" class="icon-btn menu-toggle-btn" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg id="icon-menu-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg id="icon-menu-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <nav>
+        <ul class="mobile-nav-list">
+          <li><a href="./index.html" class="drawer-link" data-i18n="navHome">الرئيسية</a></li>
+          <li><a href="./store.html" class="drawer-link" data-i18n="navStore">معاينة المتجر</a></li>
+          <li><a href="./admin.html" class="drawer-link" data-i18n="navAdmin">لوحة الإدارة</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="padding-top:32px;">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:24px;">
+          <span class="section-eyebrow" data-i18n="adminEyebrow">إدارة الكتالوج والمنتجات</span>
+          <h1 class="section-title" data-i18n="adminTitle">لوحة تحكم الأدمن — إضافة وحذف وتعديل المنتجات</h1>
+          <p class="section-desc" data-i18n="adminDesc">أي منتج تضيفه أو تحذفه هنا يظهر فوراً في صفحة المتجر وقسم المنتجات الرائجة، ويمكنك تصديره أو نشره مباشرة على GitHub Pages.</p>
+        </div>
+
+        <!-- Sync & Export Banner -->
+        <div class="sync-banner">
+          <div>
+            <strong id="sync-status-title" style="display:block; font-size:1rem;"></strong>
+            <span id="sync-status-sub" style="font-size:0.84rem; color:var(--text-muted);"></span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" id="btn-export-json" class="btn btn-gold btn-sm" data-i18n="exportJsonBtn">تنزيل ملف الكتالوج (products.json)</button>
+            <button type="button" id="btn-toggle-gh" class="btn btn-secondary btn-sm" data-i18n="ghPublishToggle">نشر مباشر على GitHub</button>
+            <button type="button" id="btn-reset-default" class="btn btn-danger" data-i18n="resetDefaultBtn">استعادة الافتراضي</button>
+          </div>
+        </div>
+
+        <!-- Optional Direct GitHub API Publish Drawer -->
+        <div id="gh-publish-panel" class="atelier-card" style="display:none; margin-bottom:24px;">
+          <h2 style="font-size:1.1rem; font-weight:800; margin-bottom:8px;" data-i18n="ghBoxTitle">النشر المباشر إلى مستودع GitHub (data/products.json)</h2>
+          <p style="font-size:0.88rem; color:var(--text-secondary); margin:0 0 14px 0;" data-i18n="ghBoxDesc">
+            لتحديث الموقع أمام جميع الزوار فوراً بدون رفع يدوي، أدخل GitHub Personal Access Token (بصلاحية Contents Read &amp; Write على azmyinfo-hue/matthew-embroidery). لا يتم حفظ التوكن في الكود.
+          </p>
+          <div class="form-2col" style="align-items:end;">
+            <div class="field-group">
+              <label for="gh-token" class="field-label">GitHub Personal Access Token</label>
+              <input id="gh-token" type="password" class="field-input" placeholder="github_pat_..." />
+            </div>
+            <button type="button" id="btn-gh-commit" class="btn btn-whatsapp" data-i18n="ghCommitBtn">رفع وتحديث الكتالوج الآن على GitHub</button>
+          </div>
+        </div>
+
+        <div class="admin-layout">
+          <!-- Left / Primary: Add / Edit Product Form -->
+          <form id="product-form" class="atelier-card" onsubmit="return false;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px;">
+              <h2 id="form-heading" style="font-size:1.22rem; font-weight:800;" data-i18n="addProdHeading">إضافة منتج جديد</h2>
+              <button type="button" id="btn-cancel-edit" class="btn btn-secondary btn-sm" style="display:none;" data-i18n="cancelEditBtn">إلغاء التعديل</button>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div class="form-2col">
+                <div class="field-group">
+                  <label for="p-cat" class="field-label" data-i18n="lblCategory">القسم / نوع المنتج</label>
+                  <select id="p-cat" class="field-select">
+                    <option value="tablecloth">مفرش سفرة وكفر معالق</option>
+                    <option value="bed-runner">رانر سرير</option>
+                    <option value="table-runner">رانر سفرة</option>
+                    <option value="kinar">كينار عبايات</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="p-price" class="field-label" data-i18n="lblBasePrice">السعر الأساسي (ج.م)</label>
+                  <input id="p-price" type="number" min="0" step="10" class="field-input" value="450" required />
+                </div>
+              </div>
+
+              <div class="form-2col">
+                <div class="field-group">
+                  <label for="p-name-ar" class="field-label" data-i18n="lblNameAr">اسم المنتج (عربي)</label>
+                  <input id="p-name-ar" type="text" class="field-input" placeholder="مثال: مفرش سفرة ملكي مطرز" required />
+                </div>
+                <div class="field-group">
+                  <label for="p-name-en" class="field-label" data-i18n="lblNameEn">اسم المنتج (إنجليزي)</label>
+                  <input id="p-name-en" type="text" class="field-input" placeholder="e.g. Royal Embroidered Tablecloth" />
+                </div>
+              </div>
+
+              <div class="form-2col">
+                <div class="field-group">
+                  <label for="p-mat-ar" class="field-label" data-i18n="lblMatAr">الخامة والمواصفة (عربي)</label>
+                  <input id="p-mat-ar" type="text" class="field-input" placeholder="كتان تركي × خيوط ذهبية" />
+                </div>
+                <div class="field-group">
+                  <label for="p-badge-ar" class="field-label" data-i18n="lblBadgeAr">شارة المنتج (اختياري)</label>
+                  <input id="p-badge-ar" type="text" class="field-input" placeholder="الأكثر طلباً / جديد" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="p-desc-ar" class="field-label" data-i18n="lblDescAr">وصف المنتج (عربي)</label>
+                <textarea id="p-desc-ar" class="field-textarea" placeholder="وصف مختصر للتطريز، الخامة، وطريقة الاستخدام..."></textarea>
+              </div>
+
+              <div class="field-group">
+                <label for="p-desc-en" class="field-label" data-i18n="lblDescEn">وصف المنتج (إنجليزي - اختياري)</label>
+                <textarea id="p-desc-en" class="field-textarea" style="min-height:68px;" placeholder="Short English description..."></textarea>
+              </div>
+
+              <!-- Image Picker -->
+              <div class="variant-builder-box">
+                <span class="field-label" data-i18n="lblProdImg">صورة المنتج</span>
+                <div class="form-2col">
+                  <select id="p-img-preset" class="field-select">
+                    <option value="./assets/prod-tablecloth-cutlery.jpg">صورة مفرش سفرة وكفر معالق</option>
+                    <option value="./assets/prod-bed-runner.jpg">صورة رانر سرير</option>
+                    <option value="./assets/prod-table-runner.jpg">صورة رانر سفرة</option>
+                    <option value="./assets/prod-abaya-kinar.jpg">صورة كينار عبايات</option>
+                    <option value="./assets/service-evening.jpg">صورة تطريز سواريه وتلي</option>
+                    <option value="./assets/service-bedding.jpg">صورة مفروشات</option>
+                  </select>
+                  <input id="p-img-file" type="file" accept="image/*" class="field-input" style="padding:8px;" />
+                </div>
+                <input id="p-img-url" type="text" class="field-input" value="./assets/prod-tablecloth-cutlery.jpg" placeholder="أو الصق رابط/مسار الصورة..." />
+                <img id="p-img-preview" src="./assets/prod-tablecloth-cutlery.jpg" alt="" style="width:100%; max-height:170px; object-fit:cover; border-radius:12px; border:1px solid var(--border-seam);" />
+              </div>
+
+              <label style="display:inline-flex; align-items:center; gap:10px; cursor:pointer; font-weight:700;">
+                <input id="p-trending" type="checkbox" checked style="width:20px; height:20px; accent-color:var(--accent-gold);" />
+                <span data-i18n="lblTrendingCheck">عرض في قسم "المنتجات الرائجة" بالصفحة الرئيسية</span>
+              </label>
+
+              <!-- Variant Builders -->
+              <div id="builder-sizes" class="variant-builder-box">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <span class="field-label" data-i18n="lblSizesBuilder">المقاسات المتاحة وفرق السعر</span>
+                  <button type="button" id="add-size-row" class="btn btn-secondary btn-sm">+ إضافة مقاس</button>
+                </div>
+                <div id="sizes-rows" style="display:flex; flex-direction:column; gap:8px;"></div>
+              </div>
+
+              <div id="builder-kinar" class="variant-builder-box" style="display:none;">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <span class="field-label" data-i18n="lblWidthsBuilder">مقاسات عرض الكينار</span>
+                  <button type="button" id="add-width-row" class="btn btn-secondary btn-sm">+ إضافة عرض</button>
+                </div>
+                <div id="widths-rows" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-top:8px;">
+                  <span class="field-label" data-i18n="lblLengthsBuilder">أطوال الكينار (مع معامل السعر)</span>
+                  <button type="button" id="add-length-row" class="btn btn-secondary btn-sm">+ إضافة طول</button>
+                </div>
+                <div id="lengths-rows" style="display:flex; flex-direction:column; gap:8px;"></div>
+              </div>
+
+              <div class="variant-builder-box">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <span class="field-label" data-i18n="lblColorsBuilder">الألوان المتاحة</span>
+                  <button type="button" id="add-color-row" class="btn btn-secondary btn-sm">+ إضافة لون</button>
+                </div>
+                <div id="colors-rows" style="display:flex; flex-direction:column; gap:8px;"></div>
+              </div>
+
+              <button type="submit" id="btn-save-product" class="btn btn-gold btn-lg" style="width:100%;" data-i18n="saveProdBtn">حفظ المنتج في المتجر</button>
+            </div>
+          </form>
+
+          <!-- Right: Existing Products List -->
+          <div class="atelier-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px; flex-wrap:wrap;">
+              <h2 style="font-size:1.22rem; font-weight:800;"><span data-i18n="catalogHeading">المنتجات الحالية</span> (<span id="prod-count">0</span>)</h2>
+              <input id="admin-filter" type="search" class="field-input" style="min-height:40px; max-width:220px;" placeholder="بحث سريع..." />
+            </div>
+            <div id="admin-products-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="admin-toast" class="toast-msg" role="status"></div>
+
+  <script src="./js/catalog.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var C = window.MatthewCatalog;
+      var state = {
+        lang: document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'ar',
+        theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark',
+        products: [],
+        editingId: null
+      };
+
+      var I18N = {
+        ar: {
+          langBtn: 'EN', brandName: 'إدارة متجر ماثيو', navHome: 'الرئيسية', navStore: 'معاينة المتجر', navAdmin: 'لوحة الإدارة',
+          adminEyebrow: 'إدارة الكتالوج والمنتجات', adminTitle: 'لوحة تحكم الأدمن — إضافة وحذف وتعديل المنتجات',
+          adminDesc: 'أي منتج تضيفه أو تحذفه هنا يظهر فوراً في صفحة المتجر وقسم المنتجات الرائجة، ويمكنك تصديره أو نشره مباشرة على GitHub Pages.',
+          exportJsonBtn: 'تنزيل ملف الكتالوج (products.json)', ghPublishToggle: 'نشر مباشر على GitHub', resetDefaultBtn: 'استعادة الافتراضي',
+          ghBoxTitle: 'النشر المباشر إلى مستودع GitHub (data/products.json)',
+          ghBoxDesc: 'لتحديث الموقع أمام جميع الزوار فوراً بدون رفع يدوي، أدخل GitHub Personal Access Token (بصلاحية Contents Read & Write على azmyinfo-hue/matthew-embroidery). لا يتم حفظ التوكن في الكود.',
+          ghCommitBtn: 'رفع وتحديث الكتالوج الآن على GitHub',
+          addProdHeading: 'إضافة منتج جديد', editProdHeading: 'تعديل المنتج', cancelEditBtn: 'إلغاء التعديل',
+          lblCategory: 'القسم / نوع المنتج', lblBasePrice: 'السعر الأساسي (ج.م)',
+          lblNameAr: 'اسم المنتج (عربي)', lblNameEn: 'اسم المنتج (إنجليزي)',
+          lblMatAr: 'الخامة والمواصفة (عربي)', lblBadgeAr: 'شارة المنتج (اختياري)',
+          lblDescAr: 'وصف المنتج (عربي)', lblDescEn: 'وصف المنتج (إنجليزي - اختياري)',
+          lblProdImg: 'صورة المنتج (اختر من الجاهز أو ارفع من جهازك)',
+          lblTrendingCheck: 'عرض في قسم "المنتجات الرائجة" بالصفحة الرئيسية',
+          lblSizesBuilder: 'المقاسات المتاحة وفرق السعر', lblWidthsBuilder: 'مقاسات عرض الكينار',
+          lblLengthsBuilder: 'أطوال الكينار (مع معامل السعر)', lblColorsBuilder: 'الألوان المتاحة',
+          saveProdBtn: 'حفظ المنتج في المتجر', catalogHeading: 'المنتجات الحالية'
+        },
+        en: {
+          langBtn: 'عربي', brandName: 'Matthew Admin', navHome: 'Home', navStore: 'Preview Store', navAdmin: 'Admin Panel',
+          adminEyebrow: 'Catalog & Variant Management', adminTitle: 'Admin Dashboard — Add, Edit & Delete Products',
+          adminDesc: 'Changes apply immediately to your Store & Trending section, and can be exported or committed straight to GitHub Pages.',
+          exportJsonBtn: 'Download Catalog (products.json)', ghPublishToggle: 'Direct GitHub Publish', resetDefaultBtn: 'Reset Defaults',
+          ghBoxTitle: 'Direct Publish to GitHub (data/products.json)',
+          ghBoxDesc: 'Enter your GitHub Personal Access Token (Contents: Read & Write on azmyinfo-hue/matthew-embroidery) to publish directly for all visitors. Never stored in code.',
+          ghCommitBtn: 'Commit & Publish Catalog to GitHub',
+          addProdHeading: 'Add New Product', editProdHeading: 'Edit Product', cancelEditBtn: 'Cancel Edit',
+          lblCategory: 'Category', lblBasePrice: 'Base Price (EGP)',
+          lblNameAr: 'Product Name (Arabic)', lblNameEn: 'Product Name (English)',
+          lblMatAr: 'Material / Craft (Arabic)', lblBadgeAr: 'Badge Label (Optional)',
+          lblDescAr: 'Description (Arabic)', lblDescEn: 'Description (English - Optional)',
+          lblProdImg: 'Product Image (Preset or Upload)',
+          lblTrendingCheck: 'Feature in "Trending Products" on Home Page',
+          lblSizesBuilder: 'Available Sizes & Price Delta', lblWidthsBuilder: 'Kinar Width Options',
+          lblLengthsBuilder: 'Kinar Length Options (Multiplier)', lblColorsBuilder: 'Available Colors',
+          saveProdBtn: 'Save Product to Store', catalogHeading: 'Current Catalog'
+        }
+      };
+
+      var htmlEl = document.documentElement;
+      var pCat = document.getElementById('p-cat');
+      var pImgUrl = document.getElementById('p-img-url');
+      var pImgPreview = document.getElementById('p-img-preview');
+      var sizesRows = document.getElementById('sizes-rows');
+      var widthsRows = document.getElementById('widths-rows');
+      var lengthsRows = document.getElementById('lengths-rows');
+      var colorsRows = document.getElementById('colors-rows');
+
+      function showToast(msg) {
+        var t = document.getElementById('admin-toast');
+        t.textContent = msg;
+        t.classList.add('is-visible');
+        setTimeout(function () { t.classList.remove('is-visible'); }, 3200);
+      }
+
+      function applyTheme(theme) {
+        state.theme = theme;
+        htmlEl.setAttribute('data-theme', theme);
+        document.getElementById('icon-moon').style.display = theme === 'dark' ? 'none' : 'inline';
+        document.getElementById('icon-sun').style.display = theme === 'dark' ? 'inline' : 'none';
+        try { localStorage.setItem('matthew_theme', theme); } catch (e) {}
+      }
+
+      function applyLanguage(lang) {
+        state.lang = lang;
+        var dict = I18N[lang];
+        htmlEl.setAttribute('lang', lang);
+        htmlEl.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
+        document.getElementById('lang-toggle').textContent = dict.langBtn;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var k = el.getAttribute('data-i18n');
+          if (dict[k]) el.textContent = dict[k];
+        });
+        updateSyncBanner();
+        renderProductsList();
+        try { localStorage.setItem('matthew_lang', lang); } catch (e) {}
+      }
+
+      function updateSyncBanner() {
+        var isEn = state.lang === 'en';
+        var modified = C.hasLocalOverride();
+        document.getElementById('sync-status-title').textContent = modified
+          ? (isEn ? 'Local edits active in Store & Trending preview' : 'التعديلات مفعّلة الآن في المتجر وقسم المنتجات الرائجة (حفظ محلي)')
+          : (isEn ? 'Synced with published catalog (data/products.json)' : 'متطابق مع الكتالوج المنشور حالياً (data/products.json)');
+        document.getElementById('sync-status-sub').textContent = modified
+          ? (isEn ? 'To publish to all visitors, download products.json or use Direct GitHub Publish.' : 'لإظهار التعديلات لجميع الزوار على GitHub Pages، نزّل products.json وارفعه في مجلد data أو استخدم النشر المباشر.')
+          : (isEn ? 'Add, edit, or delete any product below.' : 'يمكنك إضافة أو تعديل أو حذف أي منتج بالأسفل.');
+      }
+
+      function toggleCategoryBuilders() {
+        var isKinar = pCat.value === 'kinar';
+        document.getElementById('builder-sizes').style.display = isKinar ? 'none' : 'flex';
+        document.getElementById('builder-kinar').style.display = isKinar ? 'flex' : 'none';
+      }
+
+      function createVariantRow(container, type, data) {
+        var row = document.createElement('div');
+        row.className = 'variant-row';
+        var d = data || {};
+        if (type === 'color') {
+          row.innerHTML =
+            '<div class="variant-row-inputs is-color">' +
+              '<input type="text" class="field-input v-ar" style="min-height:40px;" placeholder="الاسم عربي" value="' + (d.nameAr || '') + '" />' +
+              '<input type="text" class="field-input v-en" style="min-height:40px;" placeholder="Name EN" value="' + (d.nameEn || '') + '" />' +
+              '<input type="color" class="field-input v-hex" style="min-height:40px; padding:2px;" value="' + (d.hex || '#E5B85C') + '" />' +
+              '<input type="number" class="field-input v-num" style="min-height:40px;" placeholder="+/-" value="' + (d.priceDelta || 0) + '" />' +
+            '</div>' +
+            '<button type="button" class="btn btn-danger" style="min-height:38px;">✕</button>';
+        } else if (type === 'length') {
+          row.innerHTML =
+            '<div class="variant-row-inputs">' +
+              '<input type="text" class="field-input v-ar" style="min-height:40px;" placeholder="مثال: 5 متر" value="' + (d.labelAr || '') + '" />' +
+              '<input type="text" class="field-input v-en" style="min-height:40px;" placeholder="e.g. 5 Meters" value="' + (d.labelEn || '') + '" />' +
+              '<input type="number" step="0.1" min="0.1" class="field-input v-num" style="min-height:40px;" placeholder="المعامل 1.6" value="' + (d.multiplier || 1) + '" />' +
+            '</div>' +
+            '<button type="button" class="btn btn-danger" style="min-height:38px;">✕</button>';
+        } else {
+          row.innerHTML =
+            '<div class="variant-row-inputs">' +
+              '<input type="text" class="field-input v-ar" style="min-height:40px;" placeholder="المقاس/العرض عربي" value="' + (d.labelAr || '') + '" />' +
+              '<input type="text" class="field-input v-en" style="min-height:40px;" placeholder="Size/Width EN" value="' + (d.labelEn || '') + '" />' +
+              '<input type="number" class="field-input v-num" style="min-height:40px;" placeholder="+ ج.م" value="' + (d.priceDelta || 0) + '" />' +
+            '</div>' +
+            '<button type="button" class="btn btn-danger" style="min-height:38px;">✕</button>';
+        }
+        row.querySelector('.btn-danger').addEventListener('click', function () { row.remove(); });
+        container.appendChild(row);
+      }
+
+      function readVariantRows(container, type) {
+        var out = [];
+        container.querySelectorAll('.variant-row').forEach(function (row) {
+          var ar = row.querySelector('.v-ar').value.trim();
+          var en = row.querySelector('.v-en').value.trim() || ar;
+          var num = Number(row.querySelector('.v-num').value) || 0;
+          if (!ar) return;
+          if (type === 'color') {
+            out.push({ nameAr: ar, nameEn: en, hex: row.querySelector('.v-hex').value || '#E5B85C', priceDelta: num });
+          } else if (type === 'length') {
+            out.push({ labelAr: ar, labelEn: en, multiplier: num > 0 ? num : 1 });
+          } else {
+            out.push({ labelAr: ar, labelEn: en, priceDelta: num });
+          }
+        });
+        return out;
+      }
+
+      function seedFormDefaults() {
+        state.editingId = null;
+        document.getElementById('form-heading').textContent = I18N[state.lang].addProdHeading;
+        document.getElementById('btn-cancel-edit').style.display = 'none';
+        document.getElementById('product-form').reset();
+        pCat.value = 'tablecloth';
+        document.getElementById('p-price').value = 1450;
+        document.getElementById('p-trending').checked = true;
+        pImgUrl.value = './assets/prod-tablecloth-cutlery.jpg';
+        pImgPreview.src = './assets/prod-tablecloth-cutlery.jpg';
+        toggleCategoryBuilders();
+
+        sizesRows.innerHTML = '';
+        createVariantRow(sizesRows, 'size', { labelAr: '6 كراسي (160×220 سم)', labelEn: '6 Chairs (160×220 cm)', priceDelta: 0 });
+        createVariantRow(sizesRows, 'size', { labelAr: '8 كراسي (160×260 سم)', labelEn: '8 Chairs (160×260 cm)', priceDelta: 350 });
+
+        widthsRows.innerHTML = '';
+        createVariantRow(widthsRows, 'width', { labelAr: 'عرض 3 سم', labelEn: '3 cm Width', priceDelta: 0 });
+        createVariantRow(widthsRows, 'width', { labelAr: 'عرض 8 سم', labelEn: '8 cm Width', priceDelta: 90 });
+
+        lengthsRows.innerHTML = '';
+        createVariantRow(lengthsRows, 'length', { labelAr: '3 متر', labelEn: '3 Meters', multiplier: 1 });
+        createVariantRow(lengthsRows, 'length', { labelAr: '10 متر', labelEn: '10 Meters', multiplier: 3 });
+
+        colorsRows.innerHTML = '';
+        createVariantRow(colorsRows, 'color', { nameAr: 'أوف وايت × ذهبي', nameEn: 'Ivory × Gold', hex: '#E8DFCE', priceDelta: 0 });
+        createVariantRow(colorsRows, 'color', { nameAr: 'أبيض × زمردي', nameEn: 'White × Emerald', hex: '#1B5E48', priceDelta: 0 });
+      }
+
+      function loadProductIntoForm(p) {
+        state.editingId = p.id;
+        document.getElementById('form-heading').textContent = I18N[state.lang].editProdHeading;
+        document.getElementById('btn-cancel-edit').style.display = 'inline-flex';
+        pCat.value = p.category || 'tablecloth';
+        document.getElementById('p-price').value = p.basePrice || 0;
+        document.getElementById('p-name-ar').value = p.nameAr || '';
+        document.getElementById('p-name-en').value = p.nameEn || '';
+        document.getElementById('p-mat-ar').value = p.materialAr || '';
+        document.getElementById('p-badge-ar').value = p.badgeAr || '';
+        document.getElementById('p-desc-ar').value = p.descAr || '';
+        document.getElementById('p-desc-en').value = p.descEn || '';
+        document.getElementById('p-trending').checked = !!p.trending;
+        pImgUrl.value = p.image || './assets/prod-tablecloth-cutlery.jpg';
+        pImgPreview.src = pImgUrl.value;
+        toggleCategoryBuilders();
+
+        sizesRows.innerHTML = '';
+        (p.sizes || []).forEach(function (s) { createVariantRow(sizesRows, 'size', s); });
+        widthsRows.innerHTML = '';
+        (p.widths || []).forEach(function (w) { createVariantRow(widthsRows, 'width', w); });
+        lengthsRows.innerHTML = '';
+        (p.lengths || []).forEach(function (l) { createVariantRow(lengthsRows, 'length', l); });
+        colorsRows.innerHTML = '';
+        (p.colors || []).forEach(function (c) { createVariantRow(colorsRows, 'color', c); });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderProductsList() {
+        var isEn = state.lang === 'en';
+        var q = (document.getElementById('admin-filter').value || '').trim().toLowerCase();
+        var listEl = document.getElementById('admin-products-list');
+        var filtered = state.products.filter(function (p) {
+          if (!q) return true;
+          return ((p.nameAr || '') + ' ' + (p.nameEn || '')).toLowerCase().indexOf(q) !== -1;
+        });
+
+        document.getElementById('prod-count').textContent = state.products.length;
+        listEl.innerHTML = '';
+
+        filtered.forEach(function (p) {
+          var card = document.createElement('div');
+          card.className = 'admin-prod-card';
+          var catName = C.CATEGORY_LABELS[p.category] ? C.CATEGORY_LABELS[p.category][state.lang] : p.category;
+          card.innerHTML =
+            '<img src="' + (p.image || './assets/prod-tablecloth-cutlery.jpg') + '" alt="" class="admin-thumb" />' +
+            '<div style="flex:1; min-width:0;">' +
+              '<div style="font-weight:800; font-size:0.96rem; margin-bottom:4px;">' + (isEn ? (p.nameEn || p.nameAr) : p.nameAr) + '</div>' +
+              '<div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:8px;">' + catName + ' • ' + C.formatPrice(p.basePrice, state.lang) + '</div>' +
+              '<div style="display:flex; flex-wrap:wrap; gap:6px;">' +
+                '<button type="button" class="btn btn-secondary btn-sm" style="min-height:36px; padding:5px 12px;" data-trend>' + (p.trending ? (isEn ? '★ Trending' : '★ رائج') : (isEn ? '☆ Mark Trending' : '☆ تمييز كرائج')) + '</button>' +
+                '<button type="button" class="btn btn-secondary btn-sm" style="min-height:36px; padding:5px 12px;" data-edit>' + (isEn ? 'Edit' : 'تعديل') + '</button>' +
+                '<button type="button" class="btn btn-danger" style="min-height:36px; padding:5px 12px;" data-del>' + (isEn ? 'Delete' : 'حذف') + '</button>' +
+              '</div>' +
+            '</div>';
+
+          card.querySelector('[data-trend]').addEventListener('click', function () {
+            p.trending = !p.trending;
+            C.saveCatalogLocal(state.products);
+            updateSyncBanner();
+            renderProductsList();
+            showToast(isEn ? 'Trending status updated' : 'تم تحديث حالة المنتج الرائج');
+          });
+          card.querySelector('[data-edit]').addEventListener('click', function () { loadProductIntoForm(p); });
+          card.querySelector('[data-del]').addEventListener('click', function () {
+            var confirmMsg = isEn ? ('Delete "' + (p.nameEn || p.nameAr) + '"?') : ('هل تريد حذف "' + p.nameAr + '"؟');
+            if (!window.confirm(confirmMsg)) return;
+            state.products = state.products.filter(function (x) { return x.id !== p.id; });
+            C.saveCatalogLocal(state.products);
+            updateSyncBanner();
+            renderProductsList();
+            showToast(isEn ? 'Product deleted' : 'تم حذف المنتج من المتجر');
+          });
+
+          listEl.appendChild(card);
+        });
+      }
+
+      /* Compress uploaded image file to lightweight DataURL */
+      document.getElementById('p-img-file').addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var img = new Image();
+          img.onload = function () {
+            var maxW = 820;
+            var scale = img.width > maxW ? (maxW / img.width) : 1;
+            var canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            var dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            pImgUrl.value = dataUrl;
+            pImgPreview.src = dataUrl;
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('p-img-preset').addEventListener('change', function () {
+        pImgUrl.value = this.value;
+        pImgPreview.src = this.value;
+      });
+      pImgUrl.addEventListener('input', function () { pImgPreview.src = this.value; });
+      pCat.addEventListener('change', toggleCategoryBuilders);
+
+      document.getElementById('add-size-row').addEventListener('click', function () { createVariantRow(sizesRows, 'size'); });
+      document.getElementById('add-width-row').addEventListener('click', function () { createVariantRow(widthsRows, 'width'); });
+      document.getElementById('add-length-row').addEventListener('click', function () { createVariantRow(lengthsRows, 'length'); });
+      document.getElementById('add-color-row').addEventListener('click', function () { createVariantRow(colorsRows, 'color'); });
+      document.getElementById('btn-cancel-edit').addEventListener('click', seedFormDefaults);
+
+      document.getElementById('product-form').addEventListener('submit', function () {
+        var nameAr = document.getElementById('p-name-ar').value.trim();
+        if (!nameAr) return;
+        var isKinar = pCat.value === 'kinar';
+        var item = {
+          id: state.editingId || ('prod-' + Date.now()),
+          category: pCat.value,
+          trending: document.getElementById('p-trending').checked,
+          nameAr: nameAr,
+          nameEn: document.getElementById('p-name-en').value.trim() || nameAr,
+          descAr: document.getElementById('p-desc-ar').value.trim() || nameAr,
+          descEn: document.getElementById('p-desc-en').value.trim() || document.getElementById('p-desc-ar').value.trim() || nameAr,
+          materialAr: document.getElementById('p-mat-ar').value.trim() || 'كتان مطرز بالكمبيوتر',
+          materialEn: 'Computerized Embroidered Textile',
+          badgeAr: document.getElementById('p-badge-ar').value.trim(),
+          badgeEn: document.getElementById('p-badge-ar').value.trim(),
+          basePrice: Number(document.getElementById('p-price').value) || 0,
+          image: pImgUrl.value.trim() || './assets/prod-tablecloth-cutlery.jpg',
+          colors: readVariantRows(colorsRows, 'color'),
+          sizes: isKinar ? [] : readVariantRows(sizesRows, 'size'),
+          widths: isKinar ? readVariantRows(widthsRows, 'width') : [],
+          lengths: isKinar ? readVariantRows(lengthsRows, 'length') : []
+        };
+
+        if (state.editingId) {
+          state.products = state.products.map(function (x) { return x.id === state.editingId ? item : x; });
+        } else {
+          state.products.unshift(item);
+        }
+
+        C.saveCatalogLocal(state.products);
+        updateSyncBanner();
+        renderProductsList();
+        seedFormDefaults();
+        showToast(state.lang === 'en' ? 'Product saved to Store!' : 'تم حفظ المنتج وظهوره في المتجر!');
+      });
+
+      document.getElementById('btn-export-json').addEventListener('click', function () {
+        var blob = new Blob([JSON.stringify(state.products, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'products.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
+      document.getElementById('btn-reset-default').addEventListener('click', function () {
+        if (!window.confirm(state.lang === 'en' ? 'Reset catalog to defaults?' : 'هل تريد استعادة المنتجات الافتراضية وحذف التعديلات المحلية؟')) return;
+        C.resetCatalogLocal();
+        C.loadCatalog().then(function (prods) {
+          state.products = prods;
+          updateSyncBanner();
+          renderProductsList();
+          showToast(state.lang === 'en' ? 'Defaults restored' : 'تمت استعادة المنتجات الافتراضية');
+        });
+      });
+
+      document.getElementById('btn-toggle-gh').addEventListener('click', function () {
+        var box = document.getElementById('gh-publish-panel');
+        box.style.display = box.style.display === 'none' ? 'block' : 'none';
+      });
+
+      document.getElementById('btn-gh-commit').addEventListener('click', function () {
+        var token = document.getElementById('gh-token').value.trim();
+        if (!token) {
+          showToast(state.lang === 'en' ? 'Please enter your GitHub Token first' : 'يرجى إدخال GitHub Token أولاً');
+          return;
+        }
+        var apiUrl = 'https://api.github.com/repos/azmyinfo-hue/matthew-embroidery/contents/data/products.json';
+        var contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(state.products, null, 2))));
+
+        fetch(apiUrl, { headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' } })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (existing) {
+            return fetch(apiUrl, {
+              method: 'PUT',
+              headers: {
+                Authorization: 'Bearer ' + token,
+                Accept: 'application/vnd.github+json',
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                message: 'Update store catalog data/products.json from Admin Dashboard',
+                content: contentB64,
+                sha: existing && existing.sha ? existing.sha : undefined,
+                branch: 'main'
+              })
+            });
+          })
+          .then(function (res) {
+            if (!res.ok) throw new Error('GitHub API ' + res.status);
+            showToast(state.lang === 'en' ? 'Published to GitHub Pages!' : 'تم النشر على GitHub Pages بنجاح!');
+          })
+          .catch(function (err) {
+            showToast((state.lang === 'en' ? 'Publish failed: ' : 'فشل النشر: ') + err.message);
+          });
+      });
+
+      document.getElementById('admin-filter').addEventListener('input', renderProductsList);
+      document.getElementById('lang-toggle').addEventListener('click', function () { applyLanguage(state.lang === 'ar' ? 'en' : 'ar'); });
+      document.getElementById('theme-toggle').addEventListener('click', function () { applyTheme(state.theme === 'light' ? 'dark' : 'light'); });
+      document.getElementById('menu-toggle').addEventListener('click', function () {
+        var d = document.getElementById('mobile-drawer');
+        var open = !d.classList.contains('is-open');
+        d.classList.toggle('is-open', open);
+        this.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      applyTheme(state.theme);
+      applyLanguage(state.lang);
+      seedFormDefaults();
+      C.loadCatalog().then(function (prods) {
+        state.products = prods;
+        updateSyncBanner();
+        renderProductsList();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر مصنع ماثيو للتطريز | مفارش سفرة، رانر سرير وسفرة، كينار عبايات</title>
+  <meta name="description" content="تسوق منتجات مصنع ماثيو للتطريز: طقم مفرش سفرة وكفر معالق وسكاكين، رانر سرير فندقي، رانر سفرة كتان، وكينار عبايات بمقاسات وألوان متعددة." />
+  <meta name="theme-color" content="#0A110F" id="meta-theme-color" />
+  <link rel="icon" href="./assets/logo-mark.jpg" type="image/jpeg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/shared.css" />
+
+  <style>
+    .store-hero { padding-top: 32px; padding-bottom: 24px; }
+    .store-toolbar {
+      display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px;
+      background-color: var(--bg-surface); border: 1px solid var(--border-seam);
+      border-radius: 20px; padding: 16px; box-shadow: var(--shadow-card);
+    }
+    @media (min-width: 900px) {
+      .store-toolbar { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-pill {
+      min-height: 42px; padding: 8px 16px; border-radius: 999px;
+      border: 1px solid var(--border-seam); background-color: var(--bg-elevated);
+      color: var(--text-secondary); font-size: 0.86rem; font-weight: 700; cursor: pointer;
+    }
+    .filter-pill.is-active {
+      background: linear-gradient(135deg, #E5B85C 0%, #C9963B 100%);
+      color: #111815; border-color: transparent;
+    }
+    .toolbar-inputs { display: flex; flex-wrap: wrap; gap: 10px; }
+    .toolbar-inputs .field-input, .toolbar-inputs .field-select { min-height: 44px; min-width: 170px; width: auto; flex: 1; }
+
+    .modal-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+    @media (min-width: 768px) { .modal-grid { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); } }
+    .modal-img-box {
+      border-radius: 18px; overflow: hidden; border: 1px solid var(--border-seam);
+      background-color: var(--bg-recessed); aspect-ratio: 4 / 3;
+    }
+    .modal-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .qty-stepper {
+      display: inline-flex; align-items: center; gap: 12px; padding: 4px 10px;
+      border-radius: 999px; border: 1px solid var(--border-strong); background-color: var(--bg-recessed);
+    }
+    .qty-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: 0;
+      background-color: var(--bg-elevated); color: var(--text-primary);
+      font-weight: 800; font-size: 1.1rem; cursor: pointer;
+    }
+    .cart-item-card {
+      display: flex; gap: 12px; padding: 12px; border-radius: 16px;
+      background-color: var(--bg-elevated); border: 1px solid var(--border-seam);
+    }
+    .cart-item-thumb { width: 68px; height: 68px; border-radius: 12px; object-fit: cover; flex-shrink: 0; }
+    .empty-state {
+      text-align: center; padding: 48px 20px; border-radius: 20px;
+      border: 1px dashed var(--border-strong); background-color: var(--bg-surface);
+    }
+  </style>
+
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('matthew_theme');
+        var savedLang = localStorage.getItem('matthew_lang');
+        document.documentElement.setAttribute('data-theme', savedTheme === 'light' ? 'light' : 'dark');
+        var lang = savedLang === 'en' ? 'en' : 'ar';
+        document.documentElement.setAttribute('lang', lang);
+        document.documentElement.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="embroidery-bg-layer" aria-hidden="true">
+    <div class="embroidery-motif-pattern"></div>
+    <div class="warm-lamps-layer"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-lockup" aria-label="Matthew Embroidery Home">
+        <span class="brand-mark-box">
+          <img src="./assets/logo-mark.jpg" alt="Matthew Embroidery Logo" class="brand-logo-img" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-title" data-i18n="brandName">مصنع ماثيو للتطريز</span>
+          <span class="brand-subtitle">MATTHEW STORE • 2010</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="./index.html" data-i18n="navHome">الرئيسية</a>
+        <a href="./store.html" class="is-active" data-i18n="navStore">المتجر</a>
+        <a href="./index.html#services" data-i18n="navServices">الخدمات</a>
+        <a href="./index.html#quote" data-i18n="navQuote">طلب تسعير</a>
+        <a href="./admin.html" data-i18n="navAdmin">لوحة الإدارة</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch Language">EN</button>
+
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="تبديل الإضاءة">
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+
+        <button type="button" id="cart-toggle" class="icon-btn" aria-label="سلة المشتريات">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span id="cart-count-badge" class="cart-badge-count" data-count="0">0</span>
+        </button>
+
+        <a href="./admin.html" class="btn btn-secondary btn-sm header-desktop-cta" data-i18n="navAdmin">لوحة الإدارة</a>
+
+        <button type="button" id="menu-toggle" class="icon-btn menu-toggle-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="فتح القائمة">
+          <svg id="icon-menu-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg id="icon-menu-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <nav aria-label="Mobile Navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="./index.html" class="drawer-link" data-i18n="navHome">الرئيسية</a></li>
+          <li><a href="./store.html" class="drawer-link" data-i18n="navStore">المتجر</a></li>
+          <li><a href="./index.html#services" class="drawer-link" data-i18n="navServices">الخدمات</a></li>
+          <li><a href="./index.html#quote" class="drawer-link" data-i18n="navQuote">طلب تسعير</a></li>
+          <li><a href="./admin.html" class="drawer-link" data-i18n="navAdmin">لوحة الإدارة</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section store-hero">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:28px;">
+          <span class="section-eyebrow" data-i18n="storeEyebrow">متجر مصنع ماثيو للمنتجات المطرزة</span>
+          <h1 class="section-title" data-i18n="storeTitle">مفارش سفرة، رانر سرير وسفرة، وكينار عبايات بالمقاس واللون</h1>
+          <p class="section-desc" data-i18n="storeDesc">اختر المقاس أو عرض وطول الكينار واللون المناسب، وأضف للسلة لإرسال طلبك مباشرة عبر واتساب المصنع.</p>
+        </div>
+
+        <!-- Filter & Search Toolbar -->
+        <div class="store-toolbar">
+          <div id="category-pills" class="filter-pills" role="tablist" aria-label="Product Categories"></div>
+          <div class="toolbar-inputs">
+            <input id="store-search" type="search" class="field-input" data-placeholder-key="searchPh" placeholder="ابحث عن منتج..." />
+            <select id="store-sort" class="field-select" aria-label="Sort products">
+              <option value="trending" data-i18n="sortTrending">الرائج أولاً</option>
+              <option value="price-asc" data-i18n="sortPriceAsc">السعر: الأقل للأعلى</option>
+              <option value="price-desc" data-i18n="sortPriceDesc">السعر: الأعلى للأقل</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="store-products-grid" class="products-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Product Variant Configurator Modal -->
+  <div id="product-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-prod-title">
+    <div class="modal-panel">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px;">
+        <span id="modal-prod-badge" class="variant-chip" style="border-color:var(--accent-gold); color:var(--accent-gold);"></span>
+        <button type="button" id="close-product-modal" class="icon-btn" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="modal-grid">
+        <div>
+          <div class="modal-img-box">
+            <img id="modal-prod-img" src="./assets/prod-tablecloth-cutlery.jpg" alt="" />
+          </div>
+          <p id="modal-prod-material" style="margin:12px 0 0 0; font-size:0.86rem; color:var(--text-muted); font-weight:600;"></p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div>
+            <h2 id="modal-prod-title" style="font-size:1.35rem; font-weight:800; margin-bottom:6px;"></h2>
+            <p id="modal-prod-desc" style="margin:0; font-size:0.93rem; color:var(--text-secondary);"></p>
+          </div>
+
+          <div class="price-row" style="margin-bottom:0; padding-block:8px; border-top:1px solid var(--border-seam); border-bottom:1px solid var(--border-seam);">
+            <span id="modal-prod-price" class="price-tag" style="font-size:1.45rem;"></span>
+            <span id="modal-prod-unit-note" class="price-sub"></span>
+          </div>
+
+          <!-- Dynamic Variant Groups -->
+          <div id="modal-sizes-wrap" class="field-group" style="display:none;">
+            <span class="field-label" data-i18n="lblSelectSize">اختر المقاس</span>
+            <div id="modal-sizes-list" class="option-pill-group"></div>
+          </div>
+
+          <div id="modal-widths-wrap" class="field-group" style="display:none;">
+            <span class="field-label" data-i18n="lblSelectWidth">عرض الكينار</span>
+            <div id="modal-widths-list" class="option-pill-group"></div>
+          </div>
+
+          <div id="modal-lengths-wrap" class="field-group" style="display:none;">
+            <span class="field-label" data-i18n="lblSelectLength">طول الكينار</span>
+            <div id="modal-lengths-list" class="option-pill-group"></div>
+          </div>
+
+          <div id="modal-colors-wrap" class="field-group" style="display:none;">
+            <span class="field-label" data-i18n="lblSelectColor">اختر اللون</span>
+            <div id="modal-colors-list" class="option-pill-group"></div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <span class="field-label" data-i18n="lblQty">الكمية</span>
+            <div class="qty-stepper">
+              <button type="button" id="modal-qty-minus" class="qty-btn" aria-label="Decrease">−</button>
+              <strong id="modal-qty-val">1</strong>
+              <button type="button" id="modal-qty-plus" class="qty-btn" aria-label="Increase">+</button>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px; margin-top:4px;">
+            <button type="button" id="modal-add-cart" class="btn btn-gold btn-lg" style="width:100%;" data-i18n="addToCartBtn">أضف إلى السلة</button>
+            <a id="modal-direct-wa" href="https://wa.me/201003809019" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width:100%;" data-i18n="orderNowWaBtn">اطلب هذا الاختيار عبر واتساب فوراً</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-over Shopping Cart Drawer -->
+  <div id="cart-backdrop" class="cart-backdrop" role="dialog" aria-modal="true" aria-labelledby="cart-heading">
+    <div class="cart-drawer">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid var(--border-seam); padding-bottom:12px;">
+        <h2 id="cart-heading" style="font-size:1.2rem; font-weight:800;" data-i18n="cartTitle">سلة المشتريات</h2>
+        <button type="button" id="close-cart" class="icon-btn" aria-label="إغلاق السلة">✕</button>
+      </div>
+
+      <div id="cart-items-list" style="display:flex; flex-direction:column; gap:10px; flex-grow:1;"></div>
+
+      <div id="cart-checkout-area" style="border-top:1px solid var(--border-seam); padding-top:14px; display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; font-weight:800; font-size:1.08rem;">
+          <span data-i18n="cartTotalLbl">الإجمالي التقديري:</span>
+          <span id="cart-total-val" class="price-tag">0 ج.م</span>
+        </div>
+
+        <input id="cart-cust-name" type="text" class="field-input" style="min-height:42px;" data-placeholder-key="phCustName" placeholder="الاسم الكريم" />
+        <input id="cart-cust-phone" type="tel" class="field-input" style="min-height:42px;" data-placeholder-key="phCustPhone" placeholder="رقم الموبايل / واتساب" />
+        <input id="cart-cust-city" type="text" class="field-input" style="min-height:42px;" data-placeholder-key="phCustCity" placeholder="المحافظة / العنوان" />
+
+        <a id="cart-wa-checkout" href="https://wa.me/201003809019" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg" style="width:100%;" data-i18n="checkoutWaBtn">تأكيد الطلب عبر واتساب (01003809019)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="margin-bottom:14px;">
+            <img src="./assets/logo-banner.jpg" alt="Matthew Embroidery Official Logo" class="footer-brand-banner" loading="lazy" />
+          </div>
+          <p class="section-desc" style="font-size:0.9rem;" data-i18n="footerBio">متجر ومصنع ماثيو للتطريز بالكمبيوتر بالقاهرة منذ مايو 2010 — مفارش سفرة، رانرات، وكينار عبايات بجودة تصدير.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading" data-i18n="footerLinksTitle">روابط سريعة</h3>
+          <ul class="footer-list">
+            <li><a href="./index.html" class="footer-link" data-i18n="navHome">الصفحة الرئيسية للمصنع</a></li>
+            <li><a href="./store.html" class="footer-link" data-i18n="navStore">المتجر</a></li>
+            <li><a href="./admin.html" class="footer-link" data-i18n="navAdmin">لوحة تحكم الأدمن</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading" data-i18n="footerContactTitle">التواصل والطلبات</h3>
+          <ul class="footer-list">
+            <li><a href="tel:+201003809019" class="footer-link" dir="ltr">01003809019 (+201003809019)</a></li>
+            <li><span data-i18n="footerAddress">41 شارع عماد الجندي، المرج الجديدة، القاهرة</span></li>
+            <li><span data-i18n="footerHours">السبت – الخميس: 9:00 ص – 9:00 م</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footerCopyright">© 2026 مصنع ماثيو للتطريز بالكمبيوتر (Matthew Embroidery) — جميع الحقوق محفوظة.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/201003809019" class="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.11c-.25.7-1.44 1.34-2 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.37-5.16-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.53.25.6.86 2.09.94 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/></svg>
+  </a>
+
+  <script src="./js/catalog.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var C = window.MatthewCatalog;
+      var I18N = {
+        ar: {
+          pageTitle: 'متجر مصنع ماثيو للتطريز | مفارش سفرة، رانر سرير وسفرة، كينار عبايات',
+          langBtn: 'EN',
+          brandName: 'مصنع ماثيو للتطريز',
+          navHome: 'الرئيسية',
+          navStore: 'المتجر',
+          navServices: 'الخدمات',
+          navQuote: 'طلب تسعير',
+          navAdmin: 'لوحة الإدارة',
+          storeEyebrow: 'متجر مصنع ماثيو للمنتجات المطرزة',
+          storeTitle: 'مفارش سفرة، رانر سرير وسفرة، وكينار عبايات بالمقاس واللون',
+          storeDesc: 'اختر المقاس أو عرض وطول الكينار واللون المناسب، وأضف للسلة لإرسال طلبك مباشرة عبر واتساب المصنع.',
+          searchPh: 'ابحث عن منتج...',
+          sortTrending: 'الرائج أولاً',
+          sortPriceAsc: 'السعر: الأقل للأعلى',
+          sortPriceDesc: 'السعر: الأعلى للأقل',
+          lblSelectSize: 'اختر المقاس',
+          lblSelectWidth: 'عرض الكينار',
+          lblSelectLength: 'طول الكينار',
+          lblSelectColor: 'اختر اللون',
+          lblQty: 'الكمية',
+          addToCartBtn: 'أضف إلى السلة',
+          orderNowWaBtn: 'اطلب هذا الاختيار عبر واتساب فوراً',
+          cartTitle: 'سلة المشتريات',
+          cartTotalLbl: 'الإجمالي التقديري:',
+          phCustName: 'الاسم الكريم',
+          phCustPhone: 'رقم الموبايل / واتساب',
+          phCustCity: 'المحافظة / العنوان',
+          checkoutWaBtn: 'تأكيد الطلب عبر واتساب (01003809019)',
+          footerBio: 'متجر ومصنع ماثيو للتطريز بالكمبيوتر بالقاهرة منذ مايو 2010 — مفارش سفرة، رانرات، وكينار عبايات بجودة تصدير.',
+          footerLinksTitle: 'روابط سريعة',
+          footerContactTitle: 'التواصل والطلبات',
+          footerAddress: '41 شارع عماد الجندي، المرج الجديدة، القاهرة',
+          footerHours: 'السبت – الخميس: 9:00 ص – 9:00 م',
+          footerCopyright: '© 2026 مصنع ماثيو للتطريز بالكمبيوتر (Matthew Embroidery) — جميع الحقوق محفوظة.',
+          chooseBtn: 'اختر المقاس واللون',
+          startsFrom: 'يبدأ من',
+          emptyStore: 'لا توجد منتجات مطابقة لبحثك حالياً.',
+          emptyCart: 'سلة المشتريات فارغة. اختر منتجاً وحدد المقاس واللون لإضافته.'
+        },
+        en: {
+          pageTitle: 'Matthew Embroidery Store | Tablecloths, Bed & Table Runners, Abaya Kinar',
+          langBtn: 'عربي',
+          brandName: 'Matthew Embroidery',
+          navHome: 'Home',
+          navStore: 'Store',
+          navServices: 'Services',
+          navQuote: 'Get Quote',
+          navAdmin: 'Admin Panel',
+          storeEyebrow: 'Matthew Embroidery Online Store',
+          storeTitle: 'Embroidered Tablecloths, Bed & Table Runners & Abaya Kinar Trim',
+          storeDesc: 'Select your preferred size, kinar width & length, and thread colorway, then add to cart or order directly via WhatsApp.',
+          searchPh: 'Search products...',
+          sortTrending: 'Trending First',
+          sortPriceAsc: 'Price: Low to High',
+          sortPriceDesc: 'Price: High to Low',
+          lblSelectSize: 'Select Size',
+          lblSelectWidth: 'Kinar Width',
+          lblSelectLength: 'Kinar Length',
+          lblSelectColor: 'Select Color',
+          lblQty: 'Quantity',
+          addToCartBtn: 'Add to Cart',
+          orderNowWaBtn: 'Order This Selection on WhatsApp',
+          cartTitle: 'Shopping Cart',
+          cartTotalLbl: 'Estimated Total:',
+          phCustName: 'Full Name',
+          phCustPhone: 'Phone / WhatsApp',
+          phCustCity: 'City / Address',
+          checkoutWaBtn: 'Confirm Order on WhatsApp (01003809019)',
+          footerBio: 'Matthew Computerized Embroidery Factory & Store in Cairo since May 2010 — dining linens, runners, and abaya trims.',
+          footerLinksTitle: 'Quick Links',
+          footerContactTitle: 'Contact & Orders',
+          footerAddress: '41 Emad El-Gendy St., El Marg El Gedida, Cairo',
+          footerHours: 'Sat – Thu: 9:00 AM – 9:00 PM',
+          footerCopyright: '© 2026 Matthew Embroidery — All Rights Reserved.',
+          chooseBtn: 'Select Size & Color',
+          startsFrom: 'From',
+          emptyStore: 'No products match your search right now.',
+          emptyCart: 'Your cart is empty. Pick a product and choose your size and color.'
+        }
+      };
+
+      var state = {
+        lang: document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'ar',
+        theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark',
+        category: 'all',
+        search: '',
+        sort: 'trending',
+        products: [],
+        activeProduct: null,
+        selection: { sizeIdx: 0, widthIdx: 0, lengthIdx: 0, colorIdx: 0, qty: 1 }
+      };
+
+      var htmlEl = document.documentElement;
+      var gridEl = document.getElementById('store-products-grid');
+      var pillsEl = document.getElementById('category-pills');
+      var searchEl = document.getElementById('store-search');
+      var sortEl = document.getElementById('store-sort');
+
+      var modalEl = document.getElementById('product-modal');
+      var cartBackdrop = document.getElementById('cart-backdrop');
+
+      function applyTheme(theme) {
+        state.theme = theme;
+        htmlEl.setAttribute('data-theme', theme);
+        document.getElementById('icon-moon').style.display = theme === 'dark' ? 'none' : 'inline';
+        document.getElementById('icon-sun').style.display = theme === 'dark' ? 'inline' : 'none';
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0A110F' : '#F6F3EC');
+        try { localStorage.setItem('matthew_theme', theme); } catch (e) {}
+      }
+
+      function applyLanguage(lang) {
+        state.lang = lang;
+        var dict = I18N[lang];
+        htmlEl.setAttribute('lang', lang);
+        htmlEl.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
+        document.title = dict.pageTitle;
+        document.getElementById('lang-toggle').textContent = dict.langBtn;
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var k = el.getAttribute('data-i18n');
+          if (dict[k]) el.textContent = dict[k];
+        });
+        document.querySelectorAll('[data-placeholder-key]').forEach(function (el) {
+          var k = el.getAttribute('data-placeholder-key');
+          if (dict[k]) el.setAttribute('placeholder', dict[k]);
+        });
+
+        renderCategoryPills();
+        renderProducts();
+        if (state.activeProduct) renderModal();
+        renderCart();
+        try { localStorage.setItem('matthew_lang', lang); } catch (e) {}
+      }
+
+      function renderCategoryPills() {
+        var cats = ['all', 'tablecloth', 'bed-runner', 'table-runner', 'kinar'];
+        pillsEl.innerHTML = '';
+        cats.forEach(function (cat) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-pill' + (state.category === cat ? ' is-active' : '');
+          btn.textContent = C.CATEGORY_LABELS[cat][state.lang];
+          btn.addEventListener('click', function () {
+            state.category = cat;
+            renderCategoryPills();
+            renderProducts();
+          });
+          pillsEl.appendChild(btn);
+        });
+      }
+
+      function renderProducts() {
+        var lang = state.lang;
+        var isEn = lang === 'en';
+        var dict = I18N[lang];
+        var q = state.search.trim().toLowerCase();
+
+        var list = state.products.filter(function (p) {
+          if (state.category !== 'all' && p.category !== state.category) return false;
+          if (!q) return true;
+          var hay = ((p.nameAr || '') + ' ' + (p.nameEn || '') + ' ' + (p.descAr || '') + ' ' + (p.descEn || '')).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        }).slice();
+
+        if (state.sort === 'price-asc') {
+          list.sort(function (a, b) { return a.basePrice - b.basePrice; });
+        } else if (state.sort === 'price-desc') {
+          list.sort(function (a, b) { return b.basePrice - a.basePrice; });
+        } else {
+          list.sort(function (a, b) { return (b.trending ? 1 : 0) - (a.trending ? 1 : 0); });
+        }
+
+        if (!list.length) {
+          gridEl.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><p>' + dict.emptyStore + '</p></div>';
+          return;
+        }
+
+        gridEl.innerHTML = '';
+        list.forEach(function (p) {
+          var card = document.createElement('article');
+          card.className = 'atelier-card';
+
+          var swatchesHtml = (p.colors || []).map(function (c) {
+            return '<span class="swatch-dot" style="background:' + c.hex + ';" title="' + (isEn ? c.nameEn : c.nameAr) + '"></span>';
+          }).join('');
+
+          var chips = [];
+          if (p.sizes && p.sizes.length) chips.push(p.sizes.length + (isEn ? ' Sizes' : ' مقاسات'));
+          if (p.widths && p.widths.length) chips.push(p.widths.length + (isEn ? ' Widths' : ' مقاسات عرض'));
+          if (p.lengths && p.lengths.length) chips.push(p.lengths.length + (isEn ? ' Lengths' : ' أطوال'));
+          if (p.colors && p.colors.length) chips.push(p.colors.length + (isEn ? ' Colors' : ' ألوان'));
+
+          var badgeText = isEn ? (p.badgeEn || p.badgeAr || '') : (p.badgeAr || '');
+          card.innerHTML =
+            '<div class="service-photo-frame">' +
+              '<img src="' + (p.image || './assets/prod-tablecloth-cutlery.jpg') + '" alt="' + (isEn ? p.nameEn : p.nameAr) + '" class="service-photo" loading="lazy" />' +
+              '<div class="service-photo-scrim" aria-hidden="true"></div>' +
+              (badgeText ? '<span class="service-tag-pill">' + badgeText + '</span>' : '') +
+            '</div>' +
+            '<div class="thread-swatches">' + swatchesHtml + '<span class="swatch-label">' + (isEn ? p.materialEn : p.materialAr) + '</span></div>' +
+            '<h2 style="font-size:1.12rem; font-weight:800; margin-bottom:8px;">' + (isEn ? p.nameEn : p.nameAr) + '</h2>' +
+            '<p style="font-size:0.9rem; color:var(--text-secondary); margin:0 0 12px 0; flex-grow:1;">' + (isEn ? p.descEn : p.descAr) + '</p>' +
+            '<div class="variant-chip-list">' + chips.map(function (ch) { return '<span class="variant-chip">' + ch + '</span>'; }).join('') + '</div>' +
+            '<div class="price-row"><span class="price-sub">' + dict.startsFrom + '</span><span class="price-tag">' + C.formatPrice(p.basePrice, lang) + '</span></div>' +
+            '<button type="button" class="btn btn-gold" style="width:100%;" data-open-id="' + p.id + '">' + dict.chooseBtn + '</button>';
+
+          card.querySelector('[data-open-id]').addEventListener('click', function () {
+            openProductModal(p);
+          });
+          gridEl.appendChild(card);
+        });
+      }
+
+      function openProductModal(product) {
+        state.activeProduct = product;
+        state.selection = { sizeIdx: 0, widthIdx: 0, lengthIdx: 0, colorIdx: 0, qty: 1 };
+        renderModal();
+        modalEl.classList.add('is-open');
+      }
+
+      function renderModal() {
+        var p = state.activeProduct;
+        if (!p) return;
+        var lang = state.lang;
+        var isEn = lang === 'en';
+        var sel = state.selection;
+
+        document.getElementById('modal-prod-badge').textContent = isEn ? (p.badgeEn || p.badgeAr || '') : (p.badgeAr || '');
+        document.getElementById('modal-prod-img').src = p.image || './assets/prod-tablecloth-cutlery.jpg';
+        document.getElementById('modal-prod-img').alt = isEn ? p.nameEn : p.nameAr;
+        document.getElementById('modal-prod-material').textContent = isEn ? p.materialEn : p.materialAr;
+        document.getElementById('modal-prod-title').textContent = isEn ? p.nameEn : p.nameAr;
+        document.getElementById('modal-prod-desc').textContent = isEn ? p.descEn : p.descAr;
+
+        var unitPrice = C.calcProductPrice(p, sel);
+        document.getElementById('modal-prod-price').textContent = C.formatPrice(unitPrice * sel.qty, lang);
+        document.getElementById('modal-prod-unit-note').textContent = sel.qty > 1
+          ? (C.formatPrice(unitPrice, lang) + (isEn ? ' / unit' : ' / للوحدة'))
+          : (isEn ? 'Per selected specs' : 'حسب المواصفات المختارة');
+        document.getElementById('modal-qty-val').textContent = sel.qty;
+
+        // Sizes
+        var sizesWrap = document.getElementById('modal-sizes-wrap');
+        var sizesList = document.getElementById('modal-sizes-list');
+        if (p.sizes && p.sizes.length) {
+          sizesWrap.style.display = 'flex';
+          sizesList.innerHTML = '';
+          p.sizes.forEach(function (s, idx) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'option-pill' + (sel.sizeIdx === idx ? ' is-selected' : '');
+            b.textContent = isEn ? s.labelEn : s.labelAr;
+            b.addEventListener('click', function () { sel.sizeIdx = idx; renderModal(); });
+            sizesList.appendChild(b);
+          });
+        } else {
+          sizesWrap.style.display = 'none';
+        }
+
+        // Widths
+        var widthsWrap = document.getElementById('modal-widths-wrap');
+        var widthsList = document.getElementById('modal-widths-list');
+        if (p.widths && p.widths.length) {
+          widthsWrap.style.display = 'flex';
+          widthsList.innerHTML = '';
+          p.widths.forEach(function (w, idx) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'option-pill' + (sel.widthIdx === idx ? ' is-selected' : '');
+            b.textContent = isEn ? w.labelEn : w.labelAr;
+            b.addEventListener('click', function () { sel.widthIdx = idx; renderModal(); });
+            widthsList.appendChild(b);
+          });
+        } else {
+          widthsWrap.style.display = 'none';
+        }
+
+        // Lengths
+        var lengthsWrap = document.getElementById('modal-lengths-wrap');
+        var lengthsList = document.getElementById('modal-lengths-list');
+        if (p.lengths && p.lengths.length) {
+          lengthsWrap.style.display = 'flex';
+          lengthsList.innerHTML = '';
+          p.lengths.forEach(function (l, idx) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'option-pill' + (sel.lengthIdx === idx ? ' is-selected' : '');
+            b.textContent = isEn ? l.labelEn : l.labelAr;
+            b.addEventListener('click', function () { sel.lengthIdx = idx; renderModal(); });
+            lengthsList.appendChild(b);
+          });
+        } else {
+          lengthsWrap.style.display = 'none';
+        }
+
+        // Colors
+        var colorsWrap = document.getElementById('modal-colors-wrap');
+        var colorsList = document.getElementById('modal-colors-list');
+        if (p.colors && p.colors.length) {
+          colorsWrap.style.display = 'flex';
+          colorsList.innerHTML = '';
+          p.colors.forEach(function (c, idx) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'color-choice-btn' + (sel.colorIdx === idx ? ' is-selected' : '');
+            b.innerHTML = '<span class="swatch-dot" style="background:' + c.hex + ';"></span><span>' + (isEn ? c.nameEn : c.nameAr) + '</span>';
+            b.addEventListener('click', function () { sel.colorIdx = idx; renderModal(); });
+            colorsList.appendChild(b);
+          });
+        } else {
+          colorsWrap.style.display = 'none';
+        }
+
+        // Direct WhatsApp URL for current item
+        var singleItem = buildCartItem(p, sel);
+        document.getElementById('modal-direct-wa').href = C.buildWhatsAppOrderUrl([singleItem], { name: '' }, lang);
+      }
+
+      function buildCartItem(p, sel) {
+        var unitPrice = C.calcProductPrice(p, sel);
+        var variantAr = C.formatVariantSummary(p, sel, 'ar');
+        var variantEn = C.formatVariantSummary(p, sel, 'en');
+        return {
+          key: p.id + '::' + sel.sizeIdx + ':' + sel.widthIdx + ':' + sel.lengthIdx + ':' + sel.colorIdx,
+          id: p.id,
+          nameAr: p.nameAr,
+          nameEn: p.nameEn,
+          image: p.image,
+          unitPrice: unitPrice,
+          qty: sel.qty,
+          variantAr: variantAr,
+          variantEn: variantEn
+        };
+      }
+
+      function renderCart() {
+        var lang = state.lang;
+        var isEn = lang === 'en';
+        var dict = I18N[lang];
+        var cart = C.getCart();
+        var count = cart.reduce(function (acc, it) { return acc + it.qty; }, 0);
+        var badge = document.getElementById('cart-count-badge');
+        badge.textContent = count;
+        badge.setAttribute('data-count', count);
+
+        var listEl = document.getElementById('cart-items-list');
+        var checkoutArea = document.getElementById('cart-checkout-area');
+        if (!cart.length) {
+          listEl.innerHTML = '<div class="empty-state"><p style="margin:0;">' + dict.emptyCart + '</p></div>';
+          checkoutArea.style.display = 'none';
+          return;
+        }
+        checkoutArea.style.display = 'flex';
+        listEl.innerHTML = '';
+
+        var total = 0;
+        cart.forEach(function (item, idx) {
+          total += item.unitPrice * item.qty;
+          var row = document.createElement('div');
+          row.className = 'cart-item-card';
+          row.innerHTML =
+            '<img src="' + (item.image || './assets/prod-tablecloth-cutlery.jpg') + '" alt="" class="cart-item-thumb" />' +
+            '<div style="flex:1; min-width:0;">' +
+              '<div style="font-weight:700; font-size:0.92rem; margin-bottom:4px;">' + (isEn ? item.nameEn : item.nameAr) + '</div>' +
+              '<div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">' + (isEn ? item.variantEn : item.variantAr) + '</div>' +
+              '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">' +
+                '<span style="font-weight:800; color:var(--accent-gold);">' + C.formatPrice(item.unitPrice * item.qty, lang) + '</span>' +
+                '<div style="display:flex; align-items:center; gap:6px;">' +
+                  '<button type="button" class="qty-btn" data-dec="' + idx + '">−</button>' +
+                  '<span>' + item.qty + '</span>' +
+                  '<button type="button" class="qty-btn" data-inc="' + idx + '">+</button>' +
+                  '<button type="button" class="btn btn-danger" style="min-height:34px; padding:4px 10px;" data-del="' + idx + '">✕</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+
+          row.querySelector('[data-dec]').addEventListener('click', function () {
+            if (item.qty > 1) item.qty--; else cart.splice(idx, 1);
+            C.saveCart(cart);
+            renderCart();
+          });
+          row.querySelector('[data-inc]').addEventListener('click', function () {
+            item.qty++;
+            C.saveCart(cart);
+            renderCart();
+          });
+          row.querySelector('[data-del]').addEventListener('click', function () {
+            cart.splice(idx, 1);
+            C.saveCart(cart);
+            renderCart();
+          });
+          listEl.appendChild(row);
+        });
+
+        document.getElementById('cart-total-val').textContent = C.formatPrice(total, lang);
+        updateCheckoutLink();
+      }
+
+      function updateCheckoutLink() {
+        var cart = C.getCart();
+        var customer = {
+          name: document.getElementById('cart-cust-name').value.trim(),
+          phone: document.getElementById('cart-cust-phone').value.trim(),
+          city: document.getElementById('cart-cust-city').value.trim()
+        };
+        document.getElementById('cart-wa-checkout').href = C.buildWhatsAppOrderUrl(cart, customer, state.lang);
+      }
+
+      /* Event Bindings */
+      document.getElementById('lang-toggle').addEventListener('click', function () {
+        applyLanguage(state.lang === 'ar' ? 'en' : 'ar');
+      });
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        applyTheme(state.theme === 'light' ? 'dark' : 'light');
+      });
+      document.getElementById('menu-toggle').addEventListener('click', function () {
+        var d = document.getElementById('mobile-drawer');
+        var open = !d.classList.contains('is-open');
+        d.classList.toggle('is-open', open);
+        this.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.getElementById('icon-menu-open').style.display = open ? 'none' : 'inline';
+        document.getElementById('icon-menu-close').style.display = open ? 'inline' : 'none';
+      });
+      document.querySelectorAll('.drawer-link').forEach(function (a) {
+        a.addEventListener('click', function () { document.getElementById('mobile-drawer').classList.remove('is-open'); });
+      });
+
+      searchEl.addEventListener('input', function () { state.search = searchEl.value; renderProducts(); });
+      sortEl.addEventListener('change', function () { state.sort = sortEl.value; renderProducts(); });
+
+      document.getElementById('close-product-modal').addEventListener('click', function () { modalEl.classList.remove('is-open'); });
+      modalEl.addEventListener('click', function (e) { if (e.target === modalEl) modalEl.classList.remove('is-open'); });
+
+      document.getElementById('modal-qty-minus').addEventListener('click', function () {
+        if (state.selection.qty > 1) { state.selection.qty--; renderModal(); }
+      });
+      document.getElementById('modal-qty-plus').addEventListener('click', function () {
+        state.selection.qty++; renderModal();
+      });
+      document.getElementById('modal-add-cart').addEventListener('click', function () {
+        if (!state.activeProduct) return;
+        C.addToCart(buildCartItem(state.activeProduct, state.selection));
+        modalEl.classList.remove('is-open');
+        renderCart();
+        cartBackdrop.classList.add('is-open');
+      });
+
+      document.getElementById('cart-toggle').addEventListener('click', function () {
+        renderCart();
+        cartBackdrop.classList.add('is-open');
+      });
+      document.getElementById('close-cart').addEventListener('click', function () { cartBackdrop.classList.remove('is-open'); });
+      cartBackdrop.addEventListener('click', function (e) { if (e.target === cartBackdrop) cartBackdrop.classList.remove('is-open'); });
+
+      ['cart-cust-name', 'cart-cust-phone', 'cart-cust-city'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', updateCheckoutLink);
+      });
+
+      /* Boot Store */
+      applyTheme(state.theme);
+      applyLanguage(state.lang);
+      C.loadCatalog().then(function (products) {
+        state.products = products;
+        renderProducts();
+        var params = new URLSearchParams(window.location.search);
+        var pid = params.get('product');
+        var cat = params.get('category');
+        if (cat && C.CATEGORY_LABELS[cat]) {
+          state.category = cat;
+          renderCategoryPills();
+          renderProducts();
+        }
+        if (pid) {
+          var found = products.find(function (x) { return x.id === pid; });
+          if (found) openProductModal(found);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
