@@ -1,0 +1,150 @@
+[
+  {
+    "id": "tablecloth-cutlery-royal",
+    "category": "tablecloth",
+    "trending": true,
+    "nameAr": "طقم مفرش سفرة مطرز + كفر معالق وسكاكين",
+    "nameEn": "Embroidered Dining Tablecloth & Cutlery Pouches Set",
+    "descAr": "طقم سفرة فاخر من الكتان التركي المعالج ضد البقع مع تطريز كمبيوتر بارز وحواف مزخرفة، يأتيك مع طقم كفرات معالق وسكاكين مطرزة بنفس النقشة.",
+    "descEn": "Stain-resistant Turkish linen dining tablecloth with computerized border embroidery, paired with matching embroidered fork and knife holder pouches.",
+    "materialAr": "كتان تركي فاخر × خيوط حرير ومعدني",
+    "materialEn": "Stain-resistant Linen × Silk & Metallic Thread",
+    "badgeAr": "الأكثر طلباً",
+    "badgeEn": "Best Seller",
+    "basePrice": 1450,
+    "image": "./assets/prod-tablecloth-cutlery.jpg",
+    "colors": [
+      { "nameAr": "أوف وايت × ذهبي وزمردي", "nameEn": "Ivory × Gold & Emerald", "hex": "#E8DFCE", "priceDelta": 0 },
+      { "nameAr": "أبيض × زمردي", "nameEn": "White × Emerald", "hex": "#1B5E48", "priceDelta": 0 },
+      { "nameAr": "بيج كافيه × برونز", "nameEn": "Latte Beige × Bronze", "hex": "#C4AE92", "priceDelta": 0 },
+      { "nameAr": "فحمي × ذهبي", "nameEn": "Charcoal × Gold", "hex": "#232826", "priceDelta": 50 }
+    ],
+    "sizes": [
+      { "labelAr": "6 كراسي (160×220 سم + 6 كفر معالق)", "labelEn": "6 Chairs (160×220 cm + 6 Pouches)", "priceDelta": 0 },
+      { "labelAr": "8 كراسي (160×260 سم + 8 كفر معالق)", "labelEn": "8 Chairs (160×260 cm + 8 Pouches)", "priceDelta": 350 },
+      { "labelAr": "12 كرسي عزومات (180×300 سم + 12 كفر)", "labelEn": "12 Chairs Banquet (180×300 cm + 12 Pouches)", "priceDelta": 750 }
+    ],
+    "widths": [],
+    "lengths": []
+  },
+  {
+    "id": "bed-runner-hotel",
+    "category": "bed-runner",
+    "trending": true,
+    "nameAr": "رانر سرير فندقي مطرز بالكمبيوتر",
+    "nameEn": "Hotel-Style Embroidered Bed Runner",
+    "descAr": "رانر سرير يمنح غرفة النوم لمسة فندقية راقية، مزود ببطانة تثبيت وتطريز هندسي ونباتي متقن يتحمل الغسيل المتكرر دون وبرة.",
+    "descEn": "Hotel-grade embroidered bed scarf crafted with geometric and botanical stitch work, lined backing, and fade-resistant threads.",
+    "materialAr": "كتان مبطن × خيوط بوليستر ثابتة اللون",
+    "materialEn": "Lined Linen × Colorfast Polyester Thread",
+    "badgeAr": "جودة فندقية",
+    "badgeEn": "Hotel Grade",
+    "basePrice": 580,
+    "image": "./assets/prod-bed-runner.jpg",
+    "colors": [
+      { "nameAr": "كتان طبيعي × زمردي وذهبي", "nameEn": "Natural Linen × Emerald & Gold", "hex": "#D9D0BE", "priceDelta": 0 },
+      { "nameAr": "أوف وايت × شامبين", "nameEn": "Ivory × Champagne", "hex": "#F3EDE2", "priceDelta": 0 },
+      { "nameAr": "زمردي غامق × ذهبي", "nameEn": "Deep Emerald × Gold", "hex": "#0F4C3A", "priceDelta": 30 },
+      { "nameAr": "كافيه × أوف وايت", "nameEn": "Mocha × Ivory", "hex": "#9C856B", "priceDelta": 0 }
+    ],
+    "sizes": [
+      { "labelAr": "مفرد / أطفال (50×180 سم)", "labelEn": "Single (50×180 cm)", "priceDelta": 0 },
+      { "labelAr": "كوين 160 سم (50×210 سم)", "labelEn": "Queen 160 cm (50×210 cm)", "priceDelta": 120 },
+      { "labelAr": "كينج 180–200 سم (55×240 سم)", "labelEn": "King 180–200 cm (55×240 cm)", "priceDelta": 220 },
+      { "labelAr": "طقم سوبر كينج + 2 كوشن (60×260 سم)", "labelEn": "Super King + 2 Cushions (60×260 cm)", "priceDelta": 480 }
+    ],
+    "widths": [],
+    "lengths": []
+  },
+  {
+    "id": "table-runner-linen",
+    "category": "table-runner",
+    "trending": true,
+    "nameAr": "رانر سفرة كتان مطرز بشراشيب يدوية",
+    "nameEn": "Embroidered Linen Dining Table Runner",
+    "descAr": "رانر سفرة أنيق يبرز جمال الطاولة دون تغطيتها بالكامل، بتطريز حدود نباتي كثيف وشراشيب متناسقة على الأطراف.",
+    "descEn": "Refined linen dining runner featuring dense botanical border embroidery and hand-knotted tassels along both ends.",
+    "materialAr": "كتان طبيعي ثقيل × تطريز ساتان وتاتامي",
+    "materialEn": "Heavy Natural Linen × Satin & Tatami Stitch",
+    "badgeAr": "تصميم عصري",
+    "badgeEn": "Atelier Pick",
+    "basePrice": 450,
+    "image": "./assets/prod-table-runner.jpg",
+    "colors": [
+      { "nameAr": "بيج كتان × ذهبي وزيتوني", "nameEn": "Beige Linen × Gold & Olive", "hex": "#D8CEBC", "priceDelta": 0 },
+      { "nameAr": "أوف وايت × ذهبي", "nameEn": "Ivory × Gold", "hex": "#F4EFE6", "priceDelta": 0 },
+      { "nameAr": "أسود × ذهبي معدني", "nameEn": "Obsidian × Metallic Gold", "hex": "#1B201E", "priceDelta": 40 },
+      { "nameAr": "أبيض × زمردي", "nameEn": "White × Emerald", "hex": "#FFFFFF", "priceDelta": 0 }
+    ],
+    "sizes": [
+      { "labelAr": "ترابيزة 4 كراسي (40×160 سم)", "labelEn": "4-Seater (40×160 cm)", "priceDelta": 0 },
+      { "labelAr": "ترابيزة 6 كراسي (40×200 سم)", "labelEn": "6-Seater (40×200 cm)", "priceDelta": 100 },
+      { "labelAr": "ترابيزة 8 كراسي (45×240 سم)", "labelEn": "8-Seater (45×240 cm)", "priceDelta": 190 },
+      { "labelAr": "جامبو 10–12 كرسي (45×280 سم)", "labelEn": "Banquet 10–12 (45×280 cm)", "priceDelta": 280 }
+    ],
+    "widths": [],
+    "lengths": []
+  },
+  {
+    "id": "abaya-kinar-talli",
+    "category": "kinar",
+    "trending": true,
+    "nameAr": "كينار تطريز للعبايات والجلابيات (متعدد العرض والطول)",
+    "nameEn": "Embroidered Abaya Kinar Trim (Custom Width & Length)",
+    "descAr": "شريط كينار مطرز بدقة عالية لتركيب الأكمام وفتحة الصدر والظهر في العبايات والقفاطين، متاح بـ 4 مقاسات عرض وأطوال تبدأ من 3 متر حتى اللفة الكاملة للمصانع.",
+    "descEn": "High-precision embroidered kinar ribbon for abaya sleeves, front plackets, and hems—available in 4 widths and lengths from 3m pieces to 25m wholesale rolls.",
+    "materialAr": "تفتة وحرير × خيط قصب معدني لامع",
+    "materialEn": "Taffeta & Silk Base × Metallic Zari Thread",
+    "badgeAr": "متوفر جملة وقطاعي",
+    "badgeEn": "Retail & Wholesale",
+    "basePrice": 210,
+    "image": "./assets/prod-abaya-kinar.jpg",
+    "colors": [
+      { "nameAr": "أسود × ذهبي معدني", "nameEn": "Black × Metallic Gold", "hex": "#161918", "priceDelta": 0 },
+      { "nameAr": "زيتي زمردي × ذهبي", "nameEn": "Emerald × Gold", "hex": "#1F4E3D", "priceDelta": 0 },
+      { "nameAr": "أوف وايت × شامبين", "nameEn": "Ivory × Champagne", "hex": "#EAE3D2", "priceDelta": 0 },
+      { "nameAr": "أسود × فضي", "nameEn": "Black × Silver", "hex": "#7E8487", "priceDelta": 0 },
+      { "nameAr": "نبيتي × ذهبي", "nameEn": "Burgundy × Gold", "hex": "#5C1D24", "priceDelta": 15 }
+    ],
+    "sizes": [],
+    "widths": [
+      { "labelAr": "عرض 3 سم (رفيع للأكمام)", "labelEn": "3 cm Width (Sleeves)", "priceDelta": 0 },
+      { "labelAr": "عرض 5 سم (وسط للحواف)", "labelEn": "5 cm Width (Placket)", "priceDelta": 45 },
+      { "labelAr": "عرض 8 سم (عريض فاخر)", "labelEn": "8 cm Width (Wide Border)", "priceDelta": 95 },
+      { "labelAr": "عرض 12 سم (ملكي للظهر)", "labelEn": "12 cm Width (Statement)", "priceDelta": 160 }
+    ],
+    "lengths": [
+      { "labelAr": "3 متر (يكفي عباية كاملة)", "labelEn": "3 Meters (1 Abaya)", "multiplier": 1 },
+      { "labelAr": "5 متر", "labelEn": "5 Meters", "multiplier": 1.6 },
+      { "labelAr": "10 متر", "labelEn": "10 Meters", "multiplier": 3.0 },
+      { "labelAr": "25 متر (لفة كاملة جملة)", "labelEn": "25 Meters (Wholesale Roll)", "multiplier": 6.8 }
+    ]
+  },
+  {
+    "id": "cutlery-pouches-set",
+    "category": "tablecloth",
+    "trending": false,
+    "nameAr": "طقم كفر معالق وشوك وسكاكين مطرز (منفصل)",
+    "nameEn": "Embroidered Linen Cutlery Holder Set",
+    "descAr": "حافظات معالق وشوك وسكاكين من الكتان المطرز لإضافة لمسة فخمة على السفرة، مناسبة للمنازل والفنادق والمطاعم الراقية.",
+    "descEn": "Standalone embroidered linen cutlery pockets crafted for formal dining, hospitality, and catering presentations.",
+    "materialAr": "كتان مبطن × حواف أوفرلوك نظيفة",
+    "materialEn": "Lined Linen × Clean Overlock Trim",
+    "badgeAr": "إكسسوار سفرة",
+    "badgeEn": "Dining Accent",
+    "basePrice": 360,
+    "image": "./assets/prod-tablecloth-cutlery.jpg",
+    "colors": [
+      { "nameAr": "أوف وايت × ذهبي", "nameEn": "Ivory × Gold", "hex": "#E8DFCE", "priceDelta": 0 },
+      { "nameAr": "أبيض × زمردي", "nameEn": "White × Emerald", "hex": "#1B5E48", "priceDelta": 0 },
+      { "nameAr": "بيج × كافيه", "nameEn": "Beige × Mocha", "hex": "#C4AE92", "priceDelta": 0 }
+    ],
+    "sizes": [
+      { "labelAr": "طقم 6 كفرات (12×22 سم)", "labelEn": "Set of 6 (12×22 cm)", "priceDelta": 0 },
+      { "labelAr": "طقم 8 كفرات (12×22 سم)", "labelEn": "Set of 8 (12×22 cm)", "priceDelta": 110 },
+      { "labelAr": "طقم 12 كفر (12×22 سم)", "labelEn": "Set of 12 (12×22 cm)", "priceDelta": 290 }
+    ],
+    "widths": [],
+    "lengths": []
+  }
+]
